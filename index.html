@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0e17">
+    <meta name="description" content="Danh sách dịch vụ và tên miền được hỗ trợ.">
+    <title>BYPASS LINK RÚT GỌN HỖ TRỢ DẠNG</title>
+
+    <style>
+        /* ========================================
+           1. CẤU HÌNH CHUNG
+        ======================================== */
+
+        :root {
+            --background: #0a0e17;
+            --card-background: rgba(17, 25, 41, 0.78);
+            --card-border: rgba(148, 163, 184, 0.13);
+
+            --primary: #f1f5f9;
+            --secondary: #94a3b8;
+
+            --cyan: #22d3ee;
+            --purple: #8b5cf6;
+
+            --radius: 16px;
+            --transition: 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--primary);
+            font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(148, 163, 184, 0.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(148, 163, 184, 0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 90%
+            );
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 15% 5%,
+                    rgba(34, 211, 238, 0.12),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 10%,
+                    rgba(139, 92, 246, 0.14),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 50% 75%,
+                    rgba(34, 211, 238, 0.045),
+                    transparent 40%
+                );
+        }
+
+        .container {
+            width: min(1600px, calc(100% - 64px));
+            margin: 0 auto;
+        }
+
+        /* ========================================
+           2. PHẦN TIÊU ĐỀ
+        ======================================== */
+
+        .hero {
+            position: relative;
+            padding: 100px 0 65px;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            padding: 8px 15px;
+            margin-bottom: 25px;
+
+            border: 1px solid rgba(34, 211, 238, 0.22);
+            border-radius: 100px;
+
+            background: rgba(34, 211, 238, 0.07);
+
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-label::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
+        }
+
+        .hero h1 {
+            max-width: 1050px;
+            margin: 0 auto;
+
+            font-size: clamp(34px, 5.2vw, 76px);
+            line-height: 1.13;
+            font-weight: 850;
+            letter-spacing: -2.5px;
+
+            background: linear-gradient(
+                110deg,
+                #f1f5f9 5%,
+                #67e8f9 40%,
+                #a78bfa 75%,
+                #f1f5f9 100%
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+
+            filter: drop-shadow(
+                0 0 24px rgba(34, 211, 238, 0.12)
+            );
+
+            text-wrap: balance;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 22px auto 0;
+
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 3px;
+            margin: 32px auto 0;
+
+            border-radius: 10px;
+
+            background: linear-gradient(
+                90deg,
+                var(--cyan),
+                var(--purple)
+            );
+
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
+        }
+
+        /* ========================================
+           3. THÔNG TIN DANH SÁCH
+        ======================================== */
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: -0.4px;
+        }
+
+        .service-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 13px;
+
+            border: 1px solid rgba(139, 92, 246, 0.22);
+            border-radius: 100px;
+
+            background: rgba(139, 92, 246, 0.08);
+
+            color: #c4b5fd;
+            font-size: 12px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .service-count span {
+            color: var(--cyan);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ========================================
+           4. LƯỚI CARD RESPONSIVE
+        ======================================== */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            align-items: stretch;
+            gap: 20px;
+
+            padding-bottom: 80px;
+        }
+
+        /* ========================================
+           5. CARD DỊCH VỤ
+        ======================================== */
+
+        .service-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+            min-height: 245px;
+            height: 100%;
+
+            padding: 23px;
+
+            overflow: hidden;
+
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+
+            background: var(--card-background);
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            transition:
+                transform var(--transition),
+                border-color var(--transition),
+                box-shadow var(--transition),
+                background var(--transition);
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+
+            top: 0;
+            left: 23px;
+            right: 23px;
+
+            height: 1px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(34, 211, 238, 0.5),
+                rgba(139, 92, 246, 0.5),
+                transparent
+            );
+
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .service-card::after {
+            content: "";
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            top: -100px;
+            right: -100px;
+
+            border-radius: 50%;
+
+            background: rgba(34, 211, 238, 0.08);
+            filter: blur(35px);
+
+            pointer-events: none;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+
+            border-color: rgba(34, 211, 238, 0.4);
+
+            background: rgba(21, 32, 51, 0.92);
+
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.26),
+                0 0 25px rgba(34, 211, 238, 0.055);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        /* ========================================
+           6. SỐ THỨ TỰ VÀ TÊN DỊCH VỤ
+        ======================================== */
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .card-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 34px;
+            height: 29px;
+            padding: 0 9px;
+
+            border: 1px solid rgba(34, 211, 238, 0.15);
+            border-radius: 7px;
+
+            background: rgba(34, 211, 238, 0.07);
+
+            color: var(--cyan);
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .card-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .card-indicator::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+            background: var(--purple);
+
+            box-shadow: 0 0 9px rgba(139, 92, 246, 0.7);
+        }
+
+        .service-name {
+            min-width: 0;
+
+            margin-bottom: 15px;
+
+            color: var(--primary);
+            font-size: clamp(20px, 1.7vw, 24px);
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.6px;
+
+            overflow-wrap: anywhere;
+        }
+
+        /* ========================================
+           7. BADGE PHÂN LOẠI
+        ======================================== */
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 5px 10px;
+
+            border: 1px solid rgba(148, 163, 184, 0.13);
+            border-radius: 6px;
+
+            background: rgba(148, 163, 184, 0.075);
+
+            color: #aebbd0;
+            font-size: 11px;
+            font-weight: 650;
+            line-height: 1.2;
+        }
+
+        /* ========================================
+           8. SUPPORTED DOMAINS
+           SỬA: KHÔNG ĐẨY XUỐNG ĐÁY CARD
+        ======================================== */
+
+        .domain-section {
+            margin-top: 0;
+            padding-top: 14px;
+
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .domain-heading {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-bottom: 12px;
+
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .domain-heading::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+            background: var(--cyan);
+        }
+
+        .domain-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+
+            min-width: 0;
+
+            list-style: none;
+        }
+
+        .domain-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+
+            min-width: 0;
+
+            color: #cbd5e1;
+            font-family: "Courier New", Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
+
+            overflow-wrap: anywhere;
+            word-break: break-word;
+
+            transition: color var(--transition);
+        }
+
+        .domain-list li::before {
+            content: "";
+
+            flex: 0 0 5px;
+
+            width: 5px;
+            height: 5px;
+            margin-top: 6px;
+
+            border-radius: 50%;
+            background: #64748b;
+
+            transition: background var(--transition);
+        }
+
+        .service-card:hover .domain-list li {
+            color: #e2e8f0;
+        }
+
+        .service-card:hover .domain-list li::before {
+            background: var(--cyan);
+        }
+
+        /* ========================================
+           9. FOOTER
+        ======================================== */
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            padding: 25px 0 30px;
+
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .footer-brand {
+            color: #94a3b8;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========================================
+           10. HIỆU ỨNG CUỘN
+        ======================================== */
+
+        .has-intersection-observer .service-card {
+            opacity: 0;
+            transform: translateY(18px);
+
+            transition:
+                opacity 0.55s ease,
+                transform 0.55s ease,
+                border-color var(--transition),
+                box-shadow var(--transition),
+                background var(--transition);
+        }
+
+        .has-intersection-observer .service-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .has-intersection-observer .service-card.is-visible:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ========================================
+           11. RESPONSIVE
+        ======================================== */
+
+        /* Laptop: 3 cột */
+        @media (max-width: 1199px) {
+            .service-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .service-name {
+                font-size: 23px;
+            }
+        }
+
+        /* Tablet: 2 cột */
+        @media (max-width: 899px) {
+            .container {
+                width: calc(100% - 40px);
+            }
+
+            .hero {
+                padding-top: 75px;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .service-card {
+                padding: 21px;
+            }
+        }
+
+        /* Điện thoại: 1 cột */
+        @media (max-width: 599px) {
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            .hero {
+                padding: 65px 0 45px;
+            }
+
+            .hero-label {
+                margin-bottom: 21px;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+            }
+
+            .hero h1 {
+                font-size: clamp(34px, 9vw, 46px);
+                letter-spacing: -1.6px;
+                line-height: 1.16;
+            }
+
+            .hero-description {
+                margin-top: 17px;
+                font-size: 13px;
+            }
+
+            .hero-divider {
+                margin-top: 25px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                margin-bottom: 18px;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+
+            .service-count {
+                padding: 7px 10px;
+                font-size: 10px;
+            }
+
+            .service-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 15px;
+                padding-bottom: 55px;
+            }
+
+            .service-card {
+                min-height: auto;
+                padding: 22px;
+            }
+
+            .service-name {
+                font-size: 23px;
+            }
+
+            .domain-list li {
+                font-size: 14px;
+            }
+
+            .footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        /* Điện thoại nhỏ */
+        @media (max-width: 360px) {
+            .container {
+                width: calc(100% - 24px);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .service-card {
+                padding: 18px;
+            }
+
+            .service-name {
+                font-size: 21px;
+            }
+
+            .section-title {
+                font-size: 15px;
+            }
+        }
+
+        /* ========================================
+           12. GIẢM CHUYỂN ĐỘNG
+        ======================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .service-card,
+            .service-card:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="hero">
+        <div class="container">
+
+            <div class="hero-label">
+                SERVICE COMPATIBILITY DIRECTORY
+            </div>
+
+            <h1>
+                BYPASS LINK RÚT GỌN HỖ TRỢ DẠNG
+            </h1>
+
+            <p class="hero-description">
+                Danh sách các dịch vụ, hệ thống và tên miền
+                được phân loại theo từng nền tảng hỗ trợ.
+            </p>
+
+            <div class="hero-divider"></div>
+
+        </div>
+    </header>
+
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container">
+
+        <section aria-labelledby="sectionTitle">
+
+            <div class="section-header">
+
+                <h2 class="section-title" id="sectionTitle">
+                    Danh sách dịch vụ
+                </h2>
+
+                <div class="service-count">
+                    TOTAL:
+                    <span id="serviceCount">20</span>
+                    SERVICES
+                </div>
+
+            </div>
+
+            <div
+                class="service-grid"
+                id="serviceGrid"
+                aria-label="Danh sách dịch vụ và tên miền"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="container">
+        <div class="footer">
+
+            <span class="footer-brand">
+                SERVICE DIRECTORY
+            </span>
+
+            <span>
+                Total services:
+                <strong id="footerCount">20</strong>
+            </span>
+
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        "use strict";
+
+        // 1. Dữ liệu dịch vụ
+        const services = [
+            {
+                name: "Linkvertise",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "linkvertise.com",
+                    "link-to.net",
+                    "link-hub.net",
+                    "link-center.net",
+                    "link-target.net",
+                    "direct-link.net",
+                    "linkvertise.download"
+                ]
+            },
+            {
+                name: "LootLabs",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "lootlabs.gg",
+                    "loot-link.com",
+                    "loot-links.com",
+                    "lootdest.com",
+                    "lootdest.org",
+                    "lootdest.info"
+                ]
+            },
+            {
+                name: "Layma",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "layma.net"
+                ]
+            },
+            {
+                name: "Delta / Platoboost",
+                labels: ["Key Systems", "Key"],
+                domains: [
+                    "platoboost.com",
+                    "platorelay.com"
+                ]
+            },
+            {
+                name: "Rekonise",
+                labels: ["Unlockers", "URL"],
+                domains: [
+                    "rekonise.com"
+                ]
+            },
+            {
+                name: "Sub4Unlock",
+                labels: ["Unlockers", "URL"],
+                domains: [
+                    "sub4unlock.com"
+                ]
+            },
+            {
+                name: "Boost.ink",
+                labels: ["Unlockers", "URL"],
+                domains: [
+                    "boost.ink"
+                ]
+            },
+            {
+                name: "Pastee",
+                labels: ["Scripts & Pastes", "Text"],
+                domains: [
+                    "pastee.dev"
+                ]
+            },
+            {
+                name: "ScriptBlox",
+                labels: ["Scripts & Pastes", "Script"],
+                domains: [
+                    "scriptblox.com"
+                ]
+            },
+            {
+                name: "UnlockScripts",
+                labels: ["Scripts & Pastes", "Script"],
+                domains: [
+                    "unlockscripts.com"
+                ]
+            },
+            {
+                name: "Boostylink",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "boostylink.com"
+                ]
+            },
+            {
+                name: "Boblox Script",
+                labels: ["Key Systems", "Key"],
+                domains: [
+                    "boblox-script.com"
+                ]
+            },
+            {
+                name: "Linkunlocker",
+                labels: ["Unlockers", "Script"],
+                domains: [
+                    "linkunlocker.com"
+                ]
+            },
+            {
+                name: "Link4M",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "link4m.org",
+                    "link4m.com",
+                    "link4m.app",
+                    "link4m.net"
+                ]
+            },
+            {
+                name: "BBMKTS",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "bbmkts.com"
+                ]
+            },
+            {
+                name: "Azlink / Xseo",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "azlink.io"
+                ]
+            },
+            {
+                name: "Link4Sub",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "link4sub.com"
+                ]
+            },
+            {
+                name: "Ontop Link",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "ontop.link",
+                    "ontops.link"
+                ]
+            },
+            {
+                name: "Direct Gtraffic",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "direct.gtraffic.io"
+                ]
+            },
+            {
+                name: "Toplinks",
+                labels: ["Ad-Links", "URL"],
+                domains: [
+                    "toplinks.io"
+                ]
+            }
+        ];
+
+
+        // 2. Lấy phần tử HTML
+        const serviceGrid = document.getElementById("serviceGrid");
+        const serviceCount = document.getElementById("serviceCount");
+        const footerCount = document.getElementById("footerCount");
+
+
+        // 3. Cập nhật số lượng
+        serviceCount.textContent = services.length;
+        footerCount.textContent = services.length;
+
+
+        // 4. Tạo một card dịch vụ
+        function createServiceCard(service, index) {
+
+            const card = document.createElement("article");
+
+            card.className = "service-card";
+            card.setAttribute("aria-label", service.name);
+
+
+            // Số thứ tự
+            const cardTop = document.createElement("div");
+            cardTop.className = "card-top";
+
+            const number = document.createElement("span");
+            number.className = "card-number";
+            number.textContent = String(index + 1).padStart(2, "0");
+
+            const indicator = document.createElement("span");
+            indicator.className = "card-indicator";
+            indicator.textContent = "SUPPORTED";
+
+            cardTop.appendChild(number);
+            cardTop.appendChild(indicator);
+
+
+            // Tên dịch vụ
+            const title = document.createElement("h3");
+            title.className = "service-name";
+            title.textContent = service.name;
+
+
+            // Badge phân loại
+            const badges = document.createElement("div");
+            badges.className = "badges";
+
+            service.labels.forEach(function(label) {
+
+                const badge = document.createElement("span");
+
+                badge.className = "badge";
+                badge.textContent = label;
+
+                badges.appendChild(badge);
+
+            });
+
+
+            // Phần tên miền
+            const domainSection = document.createElement("div");
+            domainSection.className = "domain-section";
+
+            const domainHeading = document.createElement("div");
+            domainHeading.className = "domain-heading";
+            domainHeading.textContent = "SUPPORTED DOMAINS";
+
+            const domainList = document.createElement("ul");
+            domainList.className = "domain-list";
+
+            domainList.setAttribute(
+                "aria-label",
+                "Tên miền của " + service.name
+            );
+
+
+            // Tạo từng dòng tên miền
+            service.domains.forEach(function(domain) {
+
+                const item = document.createElement("li");
+
+                item.textContent = domain;
+
+                domainList.appendChild(item);
+
+            });
+
+
+            // Ghép nội dung card
+            domainSection.appendChild(domainHeading);
+            domainSection.appendChild(domainList);
+
+            card.appendChild(cardTop);
+            card.appendChild(title);
+            card.appendChild(badges);
+            card.appendChild(domainSection);
+
+            return card;
+        }
+
+
+        // 5. Render toàn bộ dịch vụ
+        function renderServices() {
+
+            const fragment = document.createDocumentFragment();
+
+            services.forEach(function(service, index) {
+
+                const card = createServiceCard(service, index);
+
+                fragment.appendChild(card);
+
+            });
+
+            serviceGrid.appendChild(fragment);
+
+        }
+
+
+        // 6. Hiệu ứng xuất hiện khi cuộn
+        function initializeScrollAnimation() {
+
+            const cards = document.querySelectorAll(".service-card");
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            // Fallback: hiển thị toàn bộ nếu không hỗ trợ
+            if (
+                reduceMotion ||
+                !("IntersectionObserver" in window)
+            ) {
+
+                cards.forEach(function(card) {
+                    card.classList.add("is-visible");
+                });
+
+                return;
+            }
+
+            try {
+
+                const observer = new IntersectionObserver(
+                    function(entries, currentObserver) {
+
+                        entries.forEach(function(entry) {
+
+                            if (entry.isIntersecting) {
+
+                                entry.target.classList.add("is-visible");
+
+                                currentObserver.unobserve(entry.target);
+
+                            }
+
+                        });
+
+                    },
+                    {
+                        root: null,
+                        threshold: 0.08,
+                        rootMargin: "0px 0px -30px 0px"
+                    }
+                );
+
+                document.documentElement.classList.add(
+                    "has-intersection-observer"
+                );
+
+                cards.forEach(function(card) {
+                    observer.observe(card);
+                });
+
+            } catch (error) {
+
+                document.documentElement.classList.remove(
+                    "has-intersection-observer"
+                );
+
+                cards.forEach(function(card) {
+                    card.classList.add("is-visible");
+                });
+
+            }
+        }
+
+
+        // 7. Khởi chạy website
+        renderServices();
+        initializeScrollAnimation();
+
+    </script>
+
+</body>
+</html>
